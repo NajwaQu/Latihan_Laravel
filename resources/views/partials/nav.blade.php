@@ -1,10 +1,10 @@
 <nav class="nav" aria-label="Main Navigation"> 
-  <a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 
+  <a href="{{ route('home') }}" class="{{ request()->route('home') ? 
 'active' : '' }}">Home</a> 
  
   @auth 
     <a href="{{ route('dashboard') }}" class="{{ request()
->routeIs('dashboard') ? 'active' : '' }}">Dashboard</a> 
+>route('dashboard') ? 'active' : '' }}">Dashboard</a> 
  
     <span class="muted">Hi, {{ auth()->user()->name }}</span> 
     <form method="POST" action="{{ route('logout') }}" class="inline"> 
@@ -14,10 +14,10 @@
   @endauth 
  @guest 
     <div class="right"> 
-      <a href="{{ route('login') }}" class="{{ request()->routeIs('login') 
+      <a href="{{ route('login') }}" class="{{ request()->route('login') 
 ? 'active' : '' }}">Login</a> 
       <a href="{{ route('register') }}" class="{{ request()
->routeIs('register') ? 'active' : '' }}">Register</a> 
+>route('register') ? 'active' : '' }}">Register</a> 
     </div> 
   @endguest 
 </nav> 
